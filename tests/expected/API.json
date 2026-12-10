@@ -147,14 +147,13 @@
    "message": null,
    "status": 200,
    "titles": [
-    "Bagel",
     "Black bread",
-    "Bread and Circuses",
+    "The Greatest Thing Since Sliced Bread",
     "The Great Icelandic Baking Show",
-    "The Joy of (Baking) Soda",
-    "The Greatest Thing Since Sliced Bread"
+    "Bread and Circuses",
+    "The Joy of (Baking) Soda"
    ],
-   "total": 6
+   "total": 5
   },
   "query-type-blog": {
    "message": null,
