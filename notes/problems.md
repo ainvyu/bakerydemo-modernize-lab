@@ -31,7 +31,7 @@
 ### P4. 검색과 API가 달라질 수 있다 — 검색 엔진 분리 · 응답
 - 무엇이 막나/깨질 수 있나: 검색이 `Query`(`wagtail.search.models`)와 DB 검색 백엔드를 쓰는데 8.1은 검색을 `modelsearch` 패키지로 분리했다. 외부 연동 API는 항목 이름 · 값이 그대로여야 한다(`meta.detail_url`의 주소까지).
 - 근거: `gap.md` 「코드 · 막음」 검색 두 줄, 「코드 · 위험」 API — `search/views.py:5,6,21~41` · `settings/base.py:44,179~181` · `bakerydemo/api.py:1~4` · 화면 `/api/v2/pages/`
-- 완료 상태: `/search/?q=bread`가 올리기 전과 같은 6개(빵 2 · 글 4)를 보이고, `/api/v2/pages/` 항목의 키와 값(`id` · `meta` · `title`, 첫 항목 id 60 · HomePage)이 같다.
+- 완료 상태: `/search/?q=bread`가 5개(빵 1 · 글 4)를 보이고(원본의 6개에서 오탐 Bagel이 빠진 것을 사람이 받아들였다 — `notes/decisions.md`), `/api/v2/pages/` 항목의 키와 값(`id` · `meta` · `title`, 첫 항목 id 60 · HomePage)이 같다.
 - 확인 방법: 위 주소를 새 서버에서 열어 `notes/keep.md`의 값과 견준다
 - 얽힘: P2(코드 이전 뒤에 서버가 떠야 한다)
 

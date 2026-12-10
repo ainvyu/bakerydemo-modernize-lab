@@ -23,7 +23,7 @@
 | F2 | 블로그: `/blog/` 글 6개의 순서가 그대로이고, `/blog/tags/<태그>`가 그 태그의 글만 보인다 |
 | F3 | 빵: `/breads/`에 빵 11개와 빵마다 원산지 · 종류가 보인다 |
 | F4 | 매장: `/locations/` 6곳과 상세의 영업시간 · 영업 상태 문구가 보인다(시각 고정) |
-| F5 | 검색: `/search/?q=bread`가 빵 2 · 글 4를 낸다 |
+| F5 | 검색: `/search/?q=bread`가 빵 1 · 글 4를 낸다(원본은 오탐 Bagel을 더해 6개였고, 올린 뒤 새 결과를 사람이 받아들였다 — `notes/decisions.md`) |
 | F6 | 문의: `/contact-us/`에서 보내면 감사 화면이 뜬다 |
 | F7 | 외부 연동 API: `/api/v2/pages/`의 항목 이름과 값이 그대로다 |
 | F8 | 데이터: 페이지 30개 · 이미지 37개가 그대로다 |
@@ -49,7 +49,7 @@
 | 고쳐도 된다(올리는 단계) | `bakerydemo/` 아래의 앱 코드 · 템플릿 · 설정 · 마이그레이션 · `manage.py` | 필요한 만큼만. `bakerydemo/media/`의 파일은 그대로 |
 | 고쳐도 된다(묻고) | `requirements/` · `runtime.txt` | 의존성 파일은 고칠 때마다 묻는다 |
 | 쓰기만 한다 | `notes/` · `harness/CONTRACT.md`의 「완료 기준」 테스트 수 줄 | 묻지 않고 쓴다 |
-| 고치지 않는다 | `tests/expected/` | 기준점 커밋 뒤로 고치지 않는다(기대값을 쓰는 4부 기능 고정 한 번만 예외) |
+| 고치지 않는다 | `tests/expected/` | 기준점 커밋 뒤로 고치지 않는다. 예외 두 번: 4부 기능 고정 때 기대값을 쓴 것, 올린 뒤 사람이 승인해 고친 검색 4케이스(`SEARCH.json` q-bread · q-upper · q-plural, `API.json` query-search-bread — `notes/decisions.md`) |
 | 고치지 않는다 | `tests/` 그 밖 | 기준점 커밋 뒤로 고치지 않는다 |
 | 고치지 않는다 | `.venv/` · `bakerydemodb`(올리기 전) | 원본 가상환경과 원본 DB. DB는 복사해 둔 뒤 실제 DB 올리기에서만 바꾼다 |
 | 커밋하지 않는다 | `.venv*/` · `bakerydemodb` · `.claude/settings.local.json` · `bakerydemo/collect_static/` | `.gitignore`가 이미 무시한다 |

@@ -453,10 +453,10 @@
 | 사전 조건 | 예제 데이터와 DB 검색 백엔드(`WAGTAILSEARCH_BACKENDS`) |
 | 입력 | `/search/?q=bread` |
 | 실행 행동 | 검색한다 |
-| 기대 결과(원본) | 「Search results」에 빵 Bagel · Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread 여섯이 나온다(원본 실측). 매장은 이 낱말에 맞는 것이 없다 |
+| 기대 결과(원본) | 「Search results」에 빵 Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread 다섯이 나온다(올린 뒤 기대값). 원본은 오탐 Bagel을 더해 여섯이었다(원본 실측). **[올린 뒤 변경 — 원본의 오탐이어서 새 엔진 결과를 받아들였다, `notes/decisions.md` 2026-12-10 「검색 차이」]**. 매장은 이 낱말에 맞는 것이 없다 |
 | 필요한 데이터 | 검색 색인이 만들어진 예제 DB(색인은 DB 안에 있어, 테스트 DB에서는 색인을 만들어야 한다) |
-| 검증 커버리지 | 정상: bread → 6건<br>누락: 매장만 맞는 낱말(예: 매장 주소 낱말, 미확인)<br>비정상: 대소문자 · 복수형(Breads) 차이(미확인) |
-| 예시와 선정 근거 | 입력 `q=bread` → 기대 6건. 선정 근거: 요청의 「검색하면 맞는 글 · 빵 · 매장이 나온다」 · 검색이 `modelsearch`로 분리된다 |
+| 검증 커버리지 | 정상: bread → 5건(원본 6건)<br>누락: 매장만 맞는 낱말(예: 매장 주소 낱말, 미확인)<br>비정상: 대소문자 · 복수형(Breads) 차이(미확인) |
+| 예시와 선정 근거 | 입력 `q=bread` → 기대 5건(원본 6건). 선정 근거: 요청의 「검색하면 맞는 글 · 빵 · 매장이 나온다」 · 검색이 `modelsearch`로 분리된다 |
 | 연계 기능 | F-SEARCH-002 · F-SEARCH-003 · F-BLOG-001 · F-BREAD-001 |
 | 소스 | `bakerydemo/blog/models.py` · `bakerydemo/breads/models.py` · `bakerydemo/locations/models.py` · `bakerydemo/search/views.py` · `bakerydemo/settings/base.py` · `bakerydemo/templates/search/search_results.html` |
 | 확인 상태 | 확인됨 |
@@ -589,7 +589,7 @@
 | 사전 조건 | 예제 데이터 |
 | 입력 | `?type=breads.BreadPage` · `?search=bread` · `?order=title` · `?limit=3` |
 | 실행 행동 | 각 쿼리로 요청한다 |
-| 기대 결과(원본) | `type=breads.BreadPage` → total_count 11. `search=bread` → total_count 6(Bagel · Black bread · Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). `type=breads.BreadPage&limit=3&order=title` → Anadama · Anpan · Appam. `type=blog.BlogPage` → 6건, 순서 Tracking Wild Yeast → Bread and Circuses → The Great Icelandic Baking Show → The Joy of (Baking) Soda → The Greatest Thing Since Sliced Bread → Desserts with Benefits(`/blog/`의 날짜순과 다르다)(원본 실측) |
+| 기대 결과(원본) | `type=breads.BreadPage` → total_count 11. `search=bread` → total_count 5(올린 뒤 기대값, 순서도 바뀜. 원본은 6건: Bagel · Black bread · Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread). `type=breads.BreadPage&limit=3&order=title` → Anadama · Anpan · Appam. `type=blog.BlogPage` → 6건, 순서 Tracking Wild Yeast → Bread and Circuses → The Great Icelandic Baking Show → The Joy of (Baking) Soda → The Greatest Thing Since Sliced Bread → Desserts with Benefits(`/blog/`의 날짜순과 다르다)(원본 실측) |
 | 필요한 데이터 | 예제 데이터. 검색 색인 |
 | 검증 커버리지 | 정상: 위 네 쿼리<br>경계: `limit`의 상한 · `offset`(미확인)<br>비정상: 알 수 없는 type(미확인) |
 | 예시와 선정 근거 | 입력 `?type=breads.BreadPage` → 기대 11. 선정 근거: 외부 시스템이 가장 많이 쓰는 질의 |

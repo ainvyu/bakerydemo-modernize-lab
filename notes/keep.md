@@ -21,7 +21,8 @@
   - Akranes 상세: 영업시간 MON 9 a.m. - 6 p.m. · TUES 9 a.m. - 8 p.m. · WED 6 a.m. - 6 p.m. · THUR 9 a.m. - 10 p.m. · FRI 9 a.m. - 6 p.m. · SAT 9 a.m. - 1 p.m. · SUN Closed (화면)
   - 영업 상태 문구는 지금 시각에 따라 달라진다. 닫혀 있을 때 「Sorry, this location is currently closed」(화면). 열려 있을 때의 문구는 코드(`locations/models.py:185` `is_open`)로만 안다 — 테스트에서 시각을 고정해 확인해야 한다 (추측)
 - 검색: 검색하면 맞는 글 · 빵 · 매장이 나온다
-  - `/search/?q=bread` → 「Search results」에 빵 Bagel · Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread (화면. 쪽당 10개로 나누는 것은 코드 `search/views.py:48`)
+  - `/search/?q=bread` → 「Search results」에 빵 Black bread, 글 Bread and Circuses · The Great Icelandic Baking Show · The Joy of (Baking) Soda · The Greatest Thing Since Sliced Bread (화면. 쪽당 10개로 나누는 것은 코드 `search/views.py:48`)
+  - 원본에서는 Bagel도 함께 나왔지만(6건) Bagel의 색인 본문과 소개글에 `bread`가 없어 원본의 오탐이었다. 새 판은 Bagel을 빼고(5건), `breads`는 Arepa를 빼며(4→3건), API `?search=bread`도 5건이다. 사람이 새 결과를 받아들였다(`notes/decisions.md`).
 - 문의: 문의를 보내면 감사 화면이 뜬다
   - `/contact-us/` 폼 입력: your_name · your_email · purpose · subject · body (화면). 보내면 감사 화면(`base/form_page_landing.html`)이 뜬다 (코드: `base/models.py` FormPage — 원본 DB를 바꾸지 않으려고 직접 보내 보지 않았다. 테스트 DB에서 확인해야 한다)
 - 외부 연동 API: /api/v2/pages/ 응답의 항목 이름과 값이 그대로다
