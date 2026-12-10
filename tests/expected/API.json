@@ -1,0 +1,283 @@
+{
+ "F-API-001": {
+  "limit-1": {
+   "count": 1,
+   "message": null,
+   "status": 200,
+   "total": 30
+  },
+  "limit-100": {
+   "count": 0,
+   "message": "limit cannot be higher than 20",
+   "status": 400,
+   "total": null
+  },
+  "limit-101": {
+   "count": 0,
+   "message": "limit cannot be higher than 20",
+   "status": 400,
+   "total": null
+  },
+  "limit-20": {
+   "count": 20,
+   "message": null,
+   "status": 200,
+   "total": 30
+  },
+  "limit-21": {
+   "count": 0,
+   "message": "limit cannot be higher than 20",
+   "status": 400,
+   "total": null
+  },
+  "limit-5": {
+   "count": 5,
+   "message": null,
+   "status": 200,
+   "total": 30
+  },
+  "limit-abc": {
+   "count": 0,
+   "message": "limit must be a positive integer",
+   "status": 400,
+   "total": null
+  },
+  "pages-list": {
+   "count": 20,
+   "first": {
+    "id": 60,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/pages/60/",
+     "first_published_at": "2019-02-10T16:24:31.388000Z",
+     "html_url": "http://127.0.0.1:8000/",
+     "locale": "en",
+     "slug": "home",
+     "type": "base.HomePage"
+    },
+    "title": "Welcome to the Wagtail Bakery!"
+   },
+   "ids": [
+    60,
+    3,
+    34,
+    35,
+    36,
+    37,
+    39,
+    40,
+    42,
+    49,
+    53,
+    57,
+    59,
+    63,
+    64,
+    65,
+    66,
+    67,
+    78,
+    79
+   ],
+   "keys": [
+    "id",
+    "meta",
+    "title"
+   ],
+   "meta": {
+    "total_count": 30
+   }
+  }
+ },
+ "F-API-002": {
+  "detail-home": {
+   "id": 60,
+   "meta": {
+    "alias_of": null,
+    "detail_url": "http://127.0.0.1:8000/api/v2/pages/60/",
+    "first_published_at": "2019-02-10T16:24:31.388000Z",
+    "html_url": "http://127.0.0.1:8000/",
+    "locale": "en",
+    "parent": null,
+    "search_description": "",
+    "seo_title": "Home",
+    "show_in_menus": false,
+    "slug": "home",
+    "type": "base.HomePage"
+   },
+   "title": "Welcome to the Wagtail Bakery!"
+  },
+  "detail-missing": {
+   "body": {
+    "message": "No Page matches the given query."
+   },
+   "status": 404
+  }
+ },
+ "F-API-003": {
+  "query-offset": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Black bread",
+    "Bolani"
+   ],
+   "total": 11
+  },
+  "query-order-title": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Anadama",
+    "Anpan",
+    "Appam"
+   ],
+   "total": 11
+  },
+  "query-order-title-desc": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Bolani",
+    "Black bread",
+    "Bhakri"
+   ],
+   "total": 11
+  },
+  "query-search-bread": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Bagel",
+    "Black bread",
+    "Bread and Circuses",
+    "The Great Icelandic Baking Show",
+    "The Joy of (Baking) Soda",
+    "The Greatest Thing Since Sliced Bread"
+   ],
+   "total": 6
+  },
+  "query-type-blog": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Tracking Wild Yeast",
+    "Bread and Circuses",
+    "The Great Icelandic Baking Show",
+    "The Joy of (Baking) Soda",
+    "The Greatest Thing Since Sliced Bread",
+    "Desserts with Benefits"
+   ],
+   "total": 6
+  },
+  "query-type-bread": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Anadama",
+    "Anpan",
+    "Appam",
+    "Arepa",
+    "Bagel",
+    "Baguette",
+    "Bammy",
+    "Bazin",
+    "Bhakri",
+    "Black bread",
+    "Bolani"
+   ],
+   "total": 11
+  },
+  "query-type-location": {
+   "message": null,
+   "status": 200,
+   "titles": [
+    "Hof",
+    "Reykjavik",
+    "Vik",
+    "Selfoss",
+    "Höfn",
+    "Akranes"
+   ],
+   "total": 6
+  },
+  "query-unknown-type": {
+   "message": "type doesn't exist",
+   "status": 400,
+   "titles": [],
+   "total": null
+  }
+ },
+ "F-API-004": {
+  "images-detail-missing": 404,
+  "images-list": {
+   "count": 20,
+   "first": {
+    "id": 8,
+    "meta": {
+     "detail_url": "http://127.0.0.1:8000/api/v2/images/8/",
+     "download_url": "/media/original_images/roberta_johnson.jpeg",
+     "tags": [],
+     "type": "wagtailimages.Image"
+    },
+    "title": "Roberta Johnson"
+   },
+   "ids": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "total": 37
+  }
+ },
+ "F-API-005": {
+  "documents-list": {
+   "items": [],
+   "meta": {
+    "total_count": 0
+   }
+  }
+ },
+ "F-API-006": {
+  "error-bad-filter": {
+   "body": {
+    "message": "query parameter is not an operation or a recognised field: nonexistent"
+   },
+   "status": 400
+  },
+  "error-missing-image": {
+   "body": {
+    "message": "No Image matches the given query."
+   },
+   "status": 404
+  },
+  "error-missing-page": {
+   "body": {
+    "message": "No Page matches the given query."
+   },
+   "status": 404
+  },
+  "error-unknown-field": {
+   "body": {
+    "message": "unknown fields: date_published, tags"
+   },
+   "status": 400
+  }
+ }
+}

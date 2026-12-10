@@ -1,0 +1,54 @@
+{
+  "language": "korean",
+  "model": "opusplan",
+  "plansDirectory": ".claude/plans",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git tag)",
+      "Bash(.venv/bin/python manage.py test*)",
+      "Bash(.venv/bin/python -Wa manage.py test*)",
+      "Bash(.venv/bin/python manage.py check*)",
+      "Bash(.venv/bin/python manage.py makemigrations --check*)",
+      "Bash(.venv312/bin/python manage.py test*)",
+      "Bash(.venv312/bin/python -Wa manage.py test*)",
+      "Bash(.venv312/bin/python manage.py check*)",
+      "Bash(.venv312/bin/python manage.py makemigrations --check*)",
+      "Bash(.venv312/bin/python -m pip show*)",
+      "Bash(.venv312/bin/python -m pip check*)",
+      "Bash(.venv312/bin/python -m pip list*)",
+      "Edit(notes/**)",
+      "Write(notes/**)"
+    ],
+    "ask": [
+      "Bash(.venv*/bin/python -m pip install*)",
+      "Bash(.venv*/bin/python -m pip uninstall*)",
+      "Bash(../.tools/**)",
+      "Bash(python3 ../setup/kituv.py*)",
+      "Bash(cp bakerydemodb*)",
+      "Bash(cp ../bakerydemodb*)",
+      "Bash(*manage.py migrate*)",
+      "Edit(requirements/**)",
+      "Write(requirements/**)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)"
+    ],
+    "deny": [
+      "Bash(git commit*)",
+      "Bash(git tag *)",
+      "Bash(git push*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Edit(tests/expected/**)",
+      "Write(tests/expected/**)",
+      "Edit(.venv/**)",
+      "Write(.venv/**)",
+      "Edit(bakerydemodb)",
+      "Write(bakerydemodb)"
+    ]
+  }
+}

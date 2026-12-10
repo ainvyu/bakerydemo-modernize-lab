@@ -33,7 +33,8 @@ Wagtail 공식 예제 사이트 bakerydemo(2022-04-11 원본)를 현행 판으�
 
 | 폴더 · 파일 | 역할 | Claude 권한 |
 |---|---|---|
-| `notes/` | 메모: 요청 · 체크리스트(`keep.md`) · 차이 분석(`gap.md`) · 문제(`problems.md`) · 판단(`decisions.md`) | 묻지 않고 쓴다 |
+| `notes/` | 메모: 요청 · 체크리스트(`keep.md` · `FEATURE_CHECKLIST.md`) · 차이 분석(`gap.md`) · 문제(`problems.md`) · 판단(`decisions.md`) · 점검(`hole-check.md`) | 묻지 않고 쓴다 |
+| `harness/` | 검증 기준(`CONTRACT.md`) · 테스트 표준(`TEST_STANDARDS.md`) · 기능-코드-테스트 매핑(`mapping.json`) · 매핑 검사 · 선별 실행 도구(`check_mapping.py`) | 기준점 커밋 전에 만들고 고친다. 그 뒤로는 묻고 고친다 |
 | `tests/expected/` | 기능 중심 테스트의 기대값 | 고치지 않는다 |
 | `tests/` 그 밖 | 기능 중심 테스트 | 기준점 커밋 전에만 쓴다. 그 뒤로 고치지 않는다 |
 | `requirements/` · `.claude/` | 의존성 목록 · 스킬 · 권한 설정 | 고칠 때마다 묻는다 |
@@ -49,6 +50,15 @@ Wagtail 공식 예제 사이트 bakerydemo(2022-04-11 원본)를 현행 판으�
 - 패키지 설치(`pip`) · 의존성 파일 수정은 실행 전에 묻는다.
 - 커밋과 태그는 참여자가 한다. 요청받지 않으면 `git commit` · `git tag` · `git push`를 하지 않는다. git은 가상환경과 DB를 되돌리지 않는다.
 - 원인에 직접 관련된 코드만, 어떤 입력에도 맞는 일반적인 코드로 고친다. 테스트 데이터에 맞춘 분기나 상수는 테스트를 속이는 것이다.
+
+## 프로젝트 공통 컨벤션
+
+- **기능 ID**: `F-{DOMAIN}-{NNN}` (예 `F-BLOG-001`). **테스트 ID**: `T-{DOMAIN}-{NNN}-{TYPE}-{NNN}` (예 `T-BLOG-001-FUNC-001`). 대문자 영문과 3자리 숫자를 쓴다. 테스트 ID의 `{DOMAIN}-{NNN}`은 주 검증 대상 기능과 같다.
+- **승인된 용어 사전**: DOMAIN = `NAV`(메뉴 · 푸터) · `PAGE`(홈 · 소개 · 404 · 사이트맵) · `BLOG` · `BREAD` · `LOC`(매장) · `SEARCH` · `CONTACT` · `API` · `DATA` · `GALLERY`. TYPE = `FUNC`(기능) · `INT`(기능 간 연계) · `REG`(회귀 · 원본 버그 고정) · `PERF`(성능). 사전에 없는 말은 사람이 승인하기 전에 쓰지 않는다(`harness/mapping.json`의 `dictionary`).
+- **ID는 한 번 붙이면 불변이다.** 리팩터링 · 파일 이동 · 함수명 변경에도 유지하고, 삭제한 ID는 `harness/mapping.json`의 `retired_ids`에 옮겨 다시 쓰지 않는다.
+- 모든 테스트는 검증하는 기능 ID를 적는다. 한 테스트가 여러 기능을 검증하면 다대다로 `harness/mapping.json`에 기록한다.
+- 기능 · 테스트를 더하거나 바꾸거나 지우면 `harness/mapping.json`과 `notes/FEATURE_CHECKLIST.md`를 함께 고친다. ID 중복 · 형식 위반 · 누락 · 끊어진 참조는 `harness/check_mapping.py`가 잡는다.
+- 테스트 표준(Given–When–Then · Fixture · Factory · Parameterized · 선별 실행)은 `harness/TEST_STANDARDS.md`를 따른다. 여기에 다시 적지 않는다.
 
 ## 보고 형식
 

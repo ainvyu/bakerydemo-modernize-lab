@@ -1,0 +1,240 @@
+{
+ "F-SEARCH-001": {
+  "q-blog-word": {
+   "header": [
+    "Search results",
+    "You searched for “yeast”"
+   ],
+   "results": [
+    [
+     "Blog post: Tracking Wild Yeast",
+     "/blog/wild-yeast/"
+    ]
+   ]
+  },
+  "q-bread": {
+   "header": [
+    "Search results",
+    "You searched for “bread”"
+   ],
+   "results": [
+    [
+     "Bread Bagel",
+     "/breads/bagel/"
+    ],
+    [
+     "Bread Black bread",
+     "/breads/black-bread/"
+    ],
+    [
+     "Blog post: Bread and Circuses",
+     "/blog/bread-circuses/"
+    ],
+    [
+     "Blog post: The Great Icelandic Baking Show",
+     "/blog/icelandic-baking/"
+    ],
+    [
+     "Blog post: The Joy of (Baking) Soda",
+     "/blog/joy-baking-soda/"
+    ],
+    [
+     "Blog post: The Greatest Thing Since Sliced Bread",
+     "/blog/sliced-bread/"
+    ]
+   ]
+  },
+  "q-bread-word-title": {
+   "header": [
+    "Search results",
+    "You searched for “bagel”"
+   ],
+   "results": [
+    [
+     "Bread Bagel",
+     "/breads/bagel/"
+    ]
+   ]
+  },
+  "q-location-word": {
+   "header": [
+    "Search results",
+    "You searched for “Iceland”"
+   ],
+   "results": [
+    [
+     "Location: Hof",
+     "/locations/new-york/"
+    ],
+    [
+     "Location: Reykjavik",
+     "/locations/reykjavik/"
+    ],
+    [
+     "Location: Vik",
+     "/locations/london/"
+    ],
+    [
+     "Location: Selfoss",
+     "/locations/wellington/"
+    ],
+    [
+     "Location: Höfn",
+     "/locations/hofn/"
+    ],
+    [
+     "Location: Akranes",
+     "/locations/akranes/"
+    ],
+    [
+     "Blog post: The Great Icelandic Baking Show",
+     "/blog/icelandic-baking/"
+    ]
+   ]
+  },
+  "q-plural": {
+   "header": [
+    "Search results",
+    "You searched for “breads”"
+   ],
+   "results": [
+    [
+     "Bread Arepa",
+     "/breads/arepa/"
+    ],
+    [
+     "Blog post: Bread and Circuses",
+     "/blog/bread-circuses/"
+    ],
+    [
+     "Blog post: The Joy of (Baking) Soda",
+     "/blog/joy-baking-soda/"
+    ],
+    [
+     "Blog post: The Greatest Thing Since Sliced Bread",
+     "/blog/sliced-bread/"
+    ]
+   ]
+  },
+  "q-upper": {
+   "header": [
+    "Search results",
+    "You searched for “BREAD”"
+   ],
+   "results": [
+    [
+     "Bread Bagel",
+     "/breads/bagel/"
+    ],
+    [
+     "Bread Black bread",
+     "/breads/black-bread/"
+    ],
+    [
+     "Blog post: Bread and Circuses",
+     "/blog/bread-circuses/"
+    ],
+    [
+     "Blog post: The Great Icelandic Baking Show",
+     "/blog/icelandic-baking/"
+    ],
+    [
+     "Blog post: The Joy of (Baking) Soda",
+     "/blog/joy-baking-soda/"
+    ],
+    [
+     "Blog post: The Greatest Thing Since Sliced Bread",
+     "/blog/sliced-bread/"
+    ]
+   ]
+  }
+ },
+ "F-SEARCH-002": {
+  "q-empty": {
+   "header": [
+    "Search results",
+    ""
+   ],
+   "main": "Search results You didn’t search for anything!",
+   "results": []
+  },
+  "q-no-match": {
+   "header": [
+    "Search results",
+    ""
+   ],
+   "main": "Search results No results found",
+   "results": []
+  },
+  "q-none": {
+   "header": [
+    "Search results",
+    ""
+   ],
+   "main": "Search results You didn’t search for anything!",
+   "results": []
+  }
+ },
+ "F-SEARCH-003": {
+  "posts10-page-2": {
+   "count": 10,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts10-page-99": {
+   "count": 10,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts10-page-None": {
+   "count": 10,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts10-page-abc": {
+   "count": 10,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts11-page-2": {
+   "count": 1,
+   "first": "Blog post: Zebracrumb 11",
+   "pagination": []
+  },
+  "posts11-page-99": {
+   "count": 1,
+   "first": "Blog post: Zebracrumb 11",
+   "pagination": []
+  },
+  "posts11-page-None": {
+   "count": 10,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts11-page-abc": {
+   "count": 10,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts9-page-2": {
+   "count": 9,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts9-page-99": {
+   "count": 9,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts9-page-None": {
+   "count": 9,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  },
+  "posts9-page-abc": {
+   "count": 9,
+   "first": "Blog post: Zebracrumb 01",
+   "pagination": []
+  }
+ }
+}

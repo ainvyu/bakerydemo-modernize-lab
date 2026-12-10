@@ -1,0 +1,94 @@
+{
+ "F-PAGE-001": {
+  "home": {
+   "featured": [
+    [
+     "Anadama",
+     "/breads/anadama-bread/"
+    ],
+    [
+     "Anpan",
+     "/breads/anpan/"
+    ],
+    [
+     "Appam",
+     "/breads/appam-hoppers/"
+    ],
+    [
+     "Arepa",
+     "/breads/arepa/"
+    ],
+    [
+     "Hof",
+     "/locations/new-york/"
+    ],
+    [
+     "Reykjavik",
+     "/locations/reykjavik/"
+    ],
+    [
+     "Vik",
+     "/locations/london/"
+    ]
+   ],
+   "lead": "A sample site designed to demonstrate the capabilities of the Wagtail Content Management System.",
+   "promo": "Our most excellent bread",
+   "title": "Welcome to the Wagtail Bakery!"
+  }
+ },
+ "F-PAGE-002": {
+  "about": {
+   "main": "About Welcome to the Wagtail Demo Site! If you've gotten this far, congratulations - you're running an instance of a killer content management system written for and on top of Django, the framework for perfectionists with deadlines. What does Wagtail get you that Django alone does not? Focus on cont",
+   "title": "About"
+  }
+ },
+ "F-PAGE-003": {
+  "not-found": {
+   "main": "Page not found Sorry, this page could not be found.",
+   "status": 404
+  }
+ },
+ "F-PAGE-004": {
+  "sitemap": {
+   "content_type": "application/xml",
+   "count": 30,
+   "hosts": [
+    "127.0.0.1:8000"
+   ],
+   "paths": [
+    "/",
+    "/about/",
+    "/blog/",
+    "/blog/bread-circuses/",
+    "/blog/desserts-benefits/",
+    "/blog/icelandic-baking/",
+    "/blog/joy-baking-soda/",
+    "/blog/sliced-bread/",
+    "/blog/wild-yeast/",
+    "/breads/",
+    "/breads/anadama-bread/",
+    "/breads/anpan/",
+    "/breads/appam-hoppers/",
+    "/breads/arepa/",
+    "/breads/bagel/",
+    "/breads/baguette-french-stick-french-bread/",
+    "/breads/bammy/",
+    "/breads/bazin/",
+    "/breads/bhakri/",
+    "/breads/black-bread/",
+    "/breads/bolani/",
+    "/contact-us/",
+    "/gallery/",
+    "/locations/",
+    "/locations/akranes/",
+    "/locations/hofn/",
+    "/locations/london/",
+    "/locations/new-york/",
+    "/locations/reykjavik/",
+    "/locations/wellington/"
+   ],
+   "root": "urlset",
+   "status": 200
+  }
+ }
+}

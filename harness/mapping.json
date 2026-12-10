@@ -1,0 +1,1024 @@
+{
+  "_설명": "기능-소스코드-테스트 다대다 매핑. 기능 정의는 notes/FEATURE_CHECKLIST.md와 ID가 같아야 한다. harness/check_mapping.py가 검사한다.",
+  "dictionary": {
+    "domains": {
+      "NAV": "메뉴 · 푸터 · 빵부스러기",
+      "PAGE": "홈 · 소개 · 404 · 사이트맵",
+      "BLOG": "블로그",
+      "BREAD": "빵",
+      "LOC": "매장",
+      "SEARCH": "검색",
+      "CONTACT": "문의",
+      "API": "외부 연동 API",
+      "DATA": "데이터 보존",
+      "GALLERY": "갤러리"
+    },
+    "types": {
+      "FUNC": "기능",
+      "INT": "기능 간 연계",
+      "REG": "회귀(원본 버그 고정)",
+      "PERF": "성능"
+    }
+  },
+  "id_patterns": {
+    "feature": "^F-[A-Z]+-\\d{3}$",
+    "test": "^T-[A-Z]+-\\d{3}-[A-Z]+-\\d{3}$"
+  },
+  "retired_ids": [],
+  "full_run_triggers": [
+    "tests/support.py",
+    "tests/scenarios.py",
+    "tests/expected/**",
+    "requirements/**",
+    "runtime.txt",
+    "manage.py",
+    "bakerydemo/settings/**",
+    "bakerydemo/urls.py",
+    "bakerydemo/api.py",
+    "bakerydemo/*/migrations/**",
+    "bakerydemo/base/fixtures/**",
+    "tests/factories/**",
+    "tests/conftest.py",
+    "tests/__init__.py",
+    "harness/mapping.json"
+  ],
+  "features": [
+    {
+      "id": "F-NAV-001",
+      "domain": "NAV",
+      "name": "상단 메뉴로 화면 이동",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html",
+        "bakerydemo/templates/tags/top_menu.html",
+        "bakerydemo/templates/tags/top_menu_children.html"
+      ],
+      "depends_on": [
+        "F-NAV-002",
+        "F-PAGE-001"
+      ],
+      "tests": [
+        "T-NAV-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-NAV-002",
+      "domain": "NAV",
+      "name": "좁은 화면에서 ☰ 단추로 메뉴 열기",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/static/js/bootstrap.min.js",
+        "bakerydemo/static/js/jquery-1.12.4.min.js",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-NAV-001"
+      ],
+      "tests": [
+        "T-NAV-002-FUNC-001",
+        "T-NAV-002-FUNC-002"
+      ]
+    },
+    {
+      "id": "F-NAV-003",
+      "domain": "NAV",
+      "name": "푸터 문구",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/models.py",
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/base/include/footer_text.html",
+        "bakerydemo/templates/includes/footer.html"
+      ],
+      "depends_on": [
+        "F-PAGE-003"
+      ],
+      "tests": [
+        "T-NAV-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-NAV-004",
+      "domain": "NAV",
+      "name": "빵 · 블로그 상세의 빵부스러기(브레드크럼)",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/tags/breadcrumbs.html"
+      ],
+      "depends_on": [
+        "F-BLOG-002",
+        "F-BREAD-003",
+        "F-LOC-002"
+      ],
+      "tests": [
+        "T-NAV-004-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-PAGE-001",
+      "domain": "PAGE",
+      "name": "홈 화면 구성",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/models.py",
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/base/home_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-BREAD-003",
+        "F-NAV-001"
+      ],
+      "tests": [
+        "T-PAGE-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-PAGE-002",
+      "domain": "PAGE",
+      "name": "소개(표준) 페이지",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/blocks.py",
+        "bakerydemo/base/models.py",
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/base/standard_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-DATA-001"
+      ],
+      "tests": [
+        "T-PAGE-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-PAGE-003",
+      "domain": "PAGE",
+      "name": "없는 주소의 404 화면",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/templates/404.html",
+        "bakerydemo/urls.py"
+      ],
+      "depends_on": [
+        "F-NAV-003"
+      ],
+      "tests": [
+        "T-PAGE-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-PAGE-004",
+      "domain": "PAGE",
+      "name": "사이트맵",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/settings/base.py",
+        "bakerydemo/urls.py"
+      ],
+      "depends_on": [
+        "F-DATA-001"
+      ],
+      "tests": [
+        "T-PAGE-004-FUNC-001",
+        "T-PAGE-004-INT-001"
+      ]
+    },
+    {
+      "id": "F-BLOG-001",
+      "domain": "BLOG",
+      "name": "블로그 목록의 글 순서",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/blog/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/blog/blog_index_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-BLOG-003",
+        "F-DATA-001"
+      ],
+      "tests": [
+        "T-BLOG-001-FUNC-001",
+        "T-BLOG-001-INT-001"
+      ]
+    },
+    {
+      "id": "F-BLOG-002",
+      "domain": "BLOG",
+      "name": "블로그 글 상세",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/blocks.py",
+        "bakerydemo/base/models.py",
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/blog/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/blog/blog_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-BLOG-003",
+        "F-NAV-004"
+      ],
+      "tests": [
+        "T-BLOG-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-BLOG-003",
+      "domain": "BLOG",
+      "name": "태그를 누르면 그 태그의 글만 남는다",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/blog/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/blog/blog_index_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-BLOG-001",
+        "F-BLOG-004"
+      ],
+      "tests": [
+        "T-BLOG-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-BLOG-004",
+      "domain": "BLOG",
+      "name": "없는 태그는 목록으로 돌려 보내고 안내한다",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/blog/models.py",
+        "bakerydemo/templates/includes/messages.html"
+      ],
+      "depends_on": [
+        "F-BLOG-003"
+      ],
+      "tests": [
+        "T-BLOG-004-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-BREAD-001",
+      "domain": "BREAD",
+      "name": "빵 목록과 원산지 · 종류",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/breads/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/breads/breads_index_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-BREAD-002",
+        "F-BREAD-003",
+        "F-SEARCH-001"
+      ],
+      "tests": [
+        "T-BREAD-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-BREAD-002",
+      "domain": "BREAD",
+      "name": "빵 목록의 쪽 나누기(쪽당 12개)",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/breads/models.py",
+        "bakerydemo/templates/includes/pagination.html"
+      ],
+      "depends_on": [
+        "F-BREAD-001"
+      ],
+      "tests": [
+        "T-BREAD-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-BREAD-003",
+      "domain": "BREAD",
+      "name": "빵 상세",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/breads/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/breads/bread_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-BREAD-001",
+        "F-NAV-004"
+      ],
+      "tests": [
+        "T-BREAD-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-LOC-001",
+      "domain": "LOC",
+      "name": "매장 목록",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/locations/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html",
+        "bakerydemo/templates/locations/locations_index_page.html"
+      ],
+      "depends_on": [
+        "F-LOC-002"
+      ],
+      "tests": [
+        "T-LOC-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-LOC-002",
+      "domain": "LOC",
+      "name": "매장 상세의 영업시간",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/locations/models.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html",
+        "bakerydemo/templates/locations/location_page.html"
+      ],
+      "depends_on": [
+        "F-LOC-003"
+      ],
+      "tests": [
+        "T-LOC-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-LOC-003",
+      "domain": "LOC",
+      "name": "영업 상태 문구(지금 열었나 / 닫았나)",
+      "status": "의심 버그 포함",
+      "sources": [
+        "bakerydemo/locations/models.py",
+        "bakerydemo/templates/locations/location_page.html"
+      ],
+      "depends_on": [
+        "F-LOC-002"
+      ],
+      "tests": [
+        "T-LOC-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-LOC-004",
+      "domain": "LOC",
+      "name": "매장 상세의 지도 좌표",
+      "status": "의심 버그 포함",
+      "sources": [
+        "bakerydemo/locations/models.py",
+        "bakerydemo/settings/base.py",
+        "bakerydemo/templates/locations/location_page.html"
+      ],
+      "depends_on": [
+        "F-LOC-002"
+      ],
+      "tests": [
+        "T-LOC-004-FUNC-001",
+        "T-LOC-004-REG-001"
+      ]
+    },
+    {
+      "id": "F-SEARCH-001",
+      "domain": "SEARCH",
+      "name": "검색하면 맞는 글 · 빵 · 매장이 나온다",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/blog/models.py",
+        "bakerydemo/breads/models.py",
+        "bakerydemo/locations/models.py",
+        "bakerydemo/search/views.py",
+        "bakerydemo/settings/base.py",
+        "bakerydemo/templates/search/search_results.html"
+      ],
+      "depends_on": [
+        "F-BLOG-001",
+        "F-BREAD-001",
+        "F-SEARCH-002",
+        "F-SEARCH-003"
+      ],
+      "tests": [
+        "T-BLOG-001-INT-001",
+        "T-SEARCH-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-SEARCH-002",
+      "domain": "SEARCH",
+      "name": "결과가 없거나 검색어가 없을 때",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/search/views.py",
+        "bakerydemo/templates/search/search_results.html"
+      ],
+      "depends_on": [
+        "F-SEARCH-001"
+      ],
+      "tests": [
+        "T-SEARCH-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-SEARCH-003",
+      "domain": "SEARCH",
+      "name": "검색 결과의 쪽 나누기(쪽당 10개)",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/search/views.py",
+        "bakerydemo/templates/includes/pagination.html"
+      ],
+      "depends_on": [
+        "F-SEARCH-001"
+      ],
+      "tests": [
+        "T-SEARCH-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-CONTACT-001",
+      "domain": "CONTACT",
+      "name": "문의 폼 표시",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/models.py",
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/base/form_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html"
+      ],
+      "depends_on": [
+        "F-CONTACT-002",
+        "F-CONTACT-003"
+      ],
+      "tests": [
+        "T-CONTACT-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-CONTACT-002",
+      "domain": "CONTACT",
+      "name": "문의를 보내면 감사 화면이 뜬다",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/models.py",
+        "bakerydemo/settings/base.py",
+        "bakerydemo/templates/base/form_page_landing.html"
+      ],
+      "depends_on": [
+        "F-CONTACT-001"
+      ],
+      "tests": [
+        "T-CONTACT-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-CONTACT-003",
+      "domain": "CONTACT",
+      "name": "필수 칸이 비면 오류를 보이고 저장하지 않는다",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/models.py",
+        "bakerydemo/templates/base/form_page.html"
+      ],
+      "depends_on": [
+        "F-CONTACT-002"
+      ],
+      "tests": [
+        "T-CONTACT-003-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-API-001",
+      "domain": "API",
+      "name": "페이지 목록 API",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/api.py",
+        "bakerydemo/settings/base.py",
+        "bakerydemo/urls.py"
+      ],
+      "depends_on": [
+        "F-API-002",
+        "F-API-003",
+        "F-DATA-001"
+      ],
+      "tests": [
+        "T-API-001-FUNC-001",
+        "T-PAGE-004-INT-001"
+      ]
+    },
+    {
+      "id": "F-API-002",
+      "domain": "API",
+      "name": "페이지 상세 API",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/api.py"
+      ],
+      "depends_on": [
+        "F-API-001"
+      ],
+      "tests": [
+        "T-API-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-API-003",
+      "domain": "API",
+      "name": "페이지 API의 필터 · 정렬 · 검색 · 쪽",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/api.py"
+      ],
+      "depends_on": [
+        "F-API-001",
+        "F-SEARCH-001"
+      ],
+      "tests": [
+        "T-API-003-FUNC-001",
+        "T-BLOG-001-INT-001"
+      ]
+    },
+    {
+      "id": "F-API-004",
+      "domain": "API",
+      "name": "이미지 API",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/api.py"
+      ],
+      "depends_on": [
+        "F-DATA-001",
+        "F-DATA-002"
+      ],
+      "tests": [
+        "T-API-004-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-API-005",
+      "domain": "API",
+      "name": "문서 API",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/api.py"
+      ],
+      "depends_on": [
+        "F-DATA-001"
+      ],
+      "tests": [
+        "T-API-005-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-API-006",
+      "domain": "API",
+      "name": "API의 오류 응답",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/api.py"
+      ],
+      "depends_on": [
+        "F-API-001"
+      ],
+      "tests": [
+        "T-API-006-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-DATA-001",
+      "domain": "DATA",
+      "name": "DB의 페이지와 이미지 수",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/fixtures/bakerydemo.json",
+        "bakerydemo/settings/base.py"
+      ],
+      "depends_on": [
+        "F-API-001",
+        "F-API-004"
+      ],
+      "tests": [
+        "T-DATA-001-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-DATA-002",
+      "domain": "DATA",
+      "name": "이미지 파일 보존",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/settings/base.py"
+      ],
+      "depends_on": [
+        "F-API-004",
+        "F-GALLERY-001"
+      ],
+      "tests": [
+        "T-DATA-002-FUNC-001"
+      ]
+    },
+    {
+      "id": "F-DATA-003",
+      "domain": "DATA",
+      "name": "페이지 주소(URL)가 그대로다",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/fixtures/bakerydemo.json",
+        "bakerydemo/urls.py"
+      ],
+      "depends_on": [
+        "F-NAV-001"
+      ],
+      "tests": [
+        "T-DATA-003-FUNC-001",
+        "T-PAGE-004-INT-001"
+      ]
+    },
+    {
+      "id": "F-GALLERY-001",
+      "domain": "GALLERY",
+      "name": "갤러리 화면의 이미지",
+      "status": "확인됨",
+      "sources": [
+        "bakerydemo/base/models.py",
+        "bakerydemo/base/templatetags/gallery_tags.py",
+        "bakerydemo/base/templatetags/navigation_tags.py",
+        "bakerydemo/templates/base.html",
+        "bakerydemo/templates/base/gallery_page.html",
+        "bakerydemo/templates/includes/footer.html",
+        "bakerydemo/templates/includes/head.html",
+        "bakerydemo/templates/includes/header.html",
+        "bakerydemo/templates/tags/gallery.html"
+      ],
+      "depends_on": [
+        "F-DATA-002"
+      ],
+      "tests": [
+        "T-GALLERY-001-FUNC-001"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "T-NAV-002-FUNC-002",
+      "file": "tests/browser/test_nav_menu.py",
+      "summary": "폭 420px에서 메뉴가 접혀 있고 ☰ 단추를 누르면 열려 여섯 항목이 보인다",
+      "features": [
+        "F-NAV-002"
+      ]
+    },
+    {
+      "id": "T-API-001-FUNC-001",
+      "file": "tests/test_api.py",
+      "summary": "페이지 목록 API(limit 경계 포함)",
+      "features": [
+        "F-API-001"
+      ]
+    },
+    {
+      "id": "T-API-002-FUNC-001",
+      "file": "tests/test_api.py",
+      "summary": "페이지 상세 API",
+      "features": [
+        "F-API-002"
+      ]
+    },
+    {
+      "id": "T-API-003-FUNC-001",
+      "file": "tests/test_api.py",
+      "summary": "페이지 API의 필터 · 정렬 · 검색 · 쪽",
+      "features": [
+        "F-API-003"
+      ]
+    },
+    {
+      "id": "T-API-004-FUNC-001",
+      "file": "tests/test_api.py",
+      "summary": "이미지 API",
+      "features": [
+        "F-API-004"
+      ]
+    },
+    {
+      "id": "T-API-005-FUNC-001",
+      "file": "tests/test_api.py",
+      "summary": "문서 API",
+      "features": [
+        "F-API-005"
+      ]
+    },
+    {
+      "id": "T-API-006-FUNC-001",
+      "file": "tests/test_api.py",
+      "summary": "API의 오류 응답",
+      "features": [
+        "F-API-006"
+      ]
+    },
+    {
+      "id": "T-BLOG-001-FUNC-001",
+      "file": "tests/test_blog.py",
+      "summary": "블로그 목록의 글 순서",
+      "features": [
+        "F-BLOG-001"
+      ]
+    },
+    {
+      "id": "T-BLOG-002-FUNC-001",
+      "file": "tests/test_blog.py",
+      "summary": "블로그 글 상세",
+      "features": [
+        "F-BLOG-002"
+      ]
+    },
+    {
+      "id": "T-BLOG-003-FUNC-001",
+      "file": "tests/test_blog.py",
+      "summary": "태그를 누르면 그 태그의 글만 남는다",
+      "features": [
+        "F-BLOG-003"
+      ]
+    },
+    {
+      "id": "T-BLOG-004-FUNC-001",
+      "file": "tests/test_blog.py",
+      "summary": "없는 태그는 목록으로 돌려 보내고 안내한다",
+      "features": [
+        "F-BLOG-004"
+      ]
+    },
+    {
+      "id": "T-BREAD-001-FUNC-001",
+      "file": "tests/test_bread.py",
+      "summary": "빵 목록과 원산지 · 종류",
+      "features": [
+        "F-BREAD-001"
+      ]
+    },
+    {
+      "id": "T-BREAD-002-FUNC-001",
+      "file": "tests/test_bread.py",
+      "summary": "빵 목록의 쪽 나누기(12 · 13개 경계, 잘못된 쪽 번호)",
+      "features": [
+        "F-BREAD-002"
+      ]
+    },
+    {
+      "id": "T-BREAD-003-FUNC-001",
+      "file": "tests/test_bread.py",
+      "summary": "빵 상세",
+      "features": [
+        "F-BREAD-003"
+      ]
+    },
+    {
+      "id": "T-CONTACT-001-FUNC-001",
+      "file": "tests/test_contact.py",
+      "summary": "문의 폼 표시",
+      "features": [
+        "F-CONTACT-001"
+      ]
+    },
+    {
+      "id": "T-CONTACT-002-FUNC-001",
+      "file": "tests/test_contact.py",
+      "summary": "문의를 보내면 감사 화면이 뜨고 제출과 메일이 하나씩 남는다",
+      "features": [
+        "F-CONTACT-002"
+      ]
+    },
+    {
+      "id": "T-CONTACT-003-FUNC-001",
+      "file": "tests/test_contact.py",
+      "summary": "필수 칸이 비면 저장하지 않고 폼을 다시 보인다",
+      "features": [
+        "F-CONTACT-003"
+      ]
+    },
+    {
+      "id": "T-DATA-001-FUNC-001",
+      "file": "tests/test_data.py",
+      "summary": "페이지 30 · 이미지 37 · 문서 0",
+      "features": [
+        "F-DATA-001"
+      ]
+    },
+    {
+      "id": "T-DATA-002-FUNC-001",
+      "file": "tests/test_data.py",
+      "summary": "이미지 파일이 모두 있다",
+      "features": [
+        "F-DATA-002"
+      ]
+    },
+    {
+      "id": "T-DATA-003-FUNC-001",
+      "file": "tests/test_data.py",
+      "summary": "페이지 주소가 모두 열린다",
+      "features": [
+        "F-DATA-003"
+      ]
+    },
+    {
+      "id": "T-GALLERY-001-FUNC-001",
+      "file": "tests/test_gallery.py",
+      "summary": "갤러리 화면의 이미지",
+      "features": [
+        "F-GALLERY-001"
+      ]
+    },
+    {
+      "id": "T-BLOG-001-INT-001",
+      "file": "tests/test_integration.py",
+      "summary": "블로그 목록의 글 6개가 API 목록과 같고, 검색 결과의 글은 그 안에 있다",
+      "features": [
+        "F-BLOG-001",
+        "F-SEARCH-001",
+        "F-API-003"
+      ]
+    },
+    {
+      "id": "T-PAGE-004-INT-001",
+      "file": "tests/test_integration.py",
+      "summary": "사이트맵의 주소가 API 페이지 목록의 주소와 같다",
+      "features": [
+        "F-PAGE-004",
+        "F-DATA-003",
+        "F-API-001"
+      ]
+    },
+    {
+      "id": "T-LOC-001-FUNC-001",
+      "file": "tests/test_loc.py",
+      "summary": "매장 목록",
+      "features": [
+        "F-LOC-001"
+      ]
+    },
+    {
+      "id": "T-LOC-002-FUNC-001",
+      "file": "tests/test_loc.py",
+      "summary": "매장 상세의 영업시간",
+      "features": [
+        "F-LOC-002"
+      ]
+    },
+    {
+      "id": "T-LOC-003-FUNC-001",
+      "file": "tests/test_loc.py",
+      "summary": "영업 상태 문구(시각 고정, 포함 경계 6:00 · 18:00)",
+      "features": [
+        "F-LOC-003"
+      ]
+    },
+    {
+      "id": "T-LOC-004-FUNC-001",
+      "file": "tests/test_loc.py",
+      "summary": "매장 상세의 지도 좌표",
+      "features": [
+        "F-LOC-004"
+      ]
+    },
+    {
+      "id": "T-LOC-004-REG-001",
+      "file": "tests/test_loc.py",
+      "summary": "DB의 lat_long이 비면 상세가 500이다(원본 의심 버그 S2를 지킨다)",
+      "features": [
+        "F-LOC-004"
+      ]
+    },
+    {
+      "id": "T-NAV-001-FUNC-001",
+      "file": "tests/test_nav.py",
+      "summary": "상단 메뉴로 화면 이동",
+      "features": [
+        "F-NAV-001"
+      ]
+    },
+    {
+      "id": "T-NAV-002-FUNC-001",
+      "file": "tests/test_nav.py",
+      "summary": "☰ 단추의 마크업(접히는 메뉴를 가리킨다)",
+      "features": [
+        "F-NAV-002"
+      ]
+    },
+    {
+      "id": "T-NAV-003-FUNC-001",
+      "file": "tests/test_nav.py",
+      "summary": "푸터 문구",
+      "features": [
+        "F-NAV-003"
+      ]
+    },
+    {
+      "id": "T-NAV-004-FUNC-001",
+      "file": "tests/test_nav.py",
+      "summary": "상세 화면의 빵부스러기",
+      "features": [
+        "F-NAV-004"
+      ]
+    },
+    {
+      "id": "T-PAGE-001-FUNC-001",
+      "file": "tests/test_page.py",
+      "summary": "홈 화면 구성",
+      "features": [
+        "F-PAGE-001"
+      ]
+    },
+    {
+      "id": "T-PAGE-002-FUNC-001",
+      "file": "tests/test_page.py",
+      "summary": "소개 페이지",
+      "features": [
+        "F-PAGE-002"
+      ]
+    },
+    {
+      "id": "T-PAGE-003-FUNC-001",
+      "file": "tests/test_page.py",
+      "summary": "없는 주소의 404 화면",
+      "features": [
+        "F-PAGE-003"
+      ]
+    },
+    {
+      "id": "T-PAGE-004-FUNC-001",
+      "file": "tests/test_page.py",
+      "summary": "사이트맵",
+      "features": [
+        "F-PAGE-004"
+      ]
+    },
+    {
+      "id": "T-SEARCH-001-FUNC-001",
+      "file": "tests/test_search.py",
+      "summary": "검색하면 맞는 글 · 빵 · 매장이 나온다",
+      "features": [
+        "F-SEARCH-001"
+      ]
+    },
+    {
+      "id": "T-SEARCH-002-FUNC-001",
+      "file": "tests/test_search.py",
+      "summary": "결과가 없거나 검색어가 없을 때",
+      "features": [
+        "F-SEARCH-002"
+      ]
+    },
+    {
+      "id": "T-SEARCH-003-FUNC-001",
+      "file": "tests/test_search.py",
+      "summary": "검색 결과의 쪽 나누기(9 · 10 · 11건 경계)",
+      "features": [
+        "F-SEARCH-003"
+      ]
+    }
+  ]
+}

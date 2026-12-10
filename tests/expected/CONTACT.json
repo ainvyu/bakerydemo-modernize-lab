@@ -1,0 +1,101 @@
+{
+ "F-CONTACT-001": {
+  "form": {
+   "email_default": "you@example.com",
+   "fields": [
+    {
+     "label": "Subject",
+     "name": "subject",
+     "required": true
+    },
+    {
+     "label": "Your Name",
+     "name": "your_name",
+     "required": true
+    },
+    {
+     "label": "Your Email",
+     "name": "your_email",
+     "required": true
+    },
+    {
+     "label": "Purpose",
+     "name": "purpose",
+     "required": true
+    },
+    {
+     "label": "Body",
+     "name": "body",
+     "required": true
+    }
+   ],
+   "intro": "We'd love to hear from you! Drop us a line to let us know what you liked or didn",
+   "purposes": [
+    "Comment",
+    "Question",
+    "Feedback"
+   ],
+   "title": "Contact Us"
+  }
+ },
+ "F-CONTACT-002": {
+  "post-minimal-email": {
+   "mail_subject": "Contact message from Wagtail Demo site",
+   "mails": 1,
+   "main": "Contact Us Thanks! We've received your message and will get back to you shortly.",
+   "saved": 1,
+   "status": 200
+  },
+  "post-purpose-question": {
+   "mail_subject": "Contact message from Wagtail Demo site",
+   "mails": 1,
+   "main": "Contact Us Thanks! We've received your message and will get back to you shortly.",
+   "saved": 1,
+   "status": 200
+  },
+  "post-valid": {
+   "mail_subject": "Contact message from Wagtail Demo site",
+   "mails": 1,
+   "main": "Contact Us Thanks! We've received your message and will get back to you shortly.",
+   "saved": 1,
+   "status": 200
+  }
+ },
+ "F-CONTACT-003": {
+  "missing-body": {
+   "form_shown": true,
+   "form_text": "Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * What's on your mind?",
+   "mails": 0,
+   "saved": 0,
+   "status": 200
+  },
+  "missing-subject": {
+   "form_shown": true,
+   "form_text": "This field is required. Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * Nice bread. What's on your mind?",
+   "mails": 0,
+   "saved": 0,
+   "status": 200
+  },
+  "missing-whitespace-subject": {
+   "form_shown": true,
+   "form_text": "This field is required. Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * Nice bread. What's on your mind?",
+   "mails": 0,
+   "saved": 0,
+   "status": 200
+  },
+  "missing-your_email": {
+   "form_shown": true,
+   "form_text": "Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * Nice bread. What's on your mind?",
+   "mails": 0,
+   "saved": 0,
+   "status": 200
+  },
+  "missing-your_name": {
+   "form_shown": true,
+   "form_text": "Subject * Your Name * Your Email * Purpose * Comment Question Feedback Body * Nice bread. What's on your mind?",
+   "mails": 0,
+   "saved": 0,
+   "status": 200
+  }
+ }
+}
